@@ -3,7 +3,7 @@
 ## Semester Project – Topic 6
 
 ### Team
-- **Ariba Ali** — CSEC231102089
+- 
 - **Eman Fatima** — CEC231102007
 
 ## Project Overview
