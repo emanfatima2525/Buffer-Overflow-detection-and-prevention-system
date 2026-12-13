@@ -2,7 +2,7 @@ TOPIC 6: BUFFER OVERFLOW DETECTION & PREVENTION - TEST RESULTS
 ==============================================================
 Assembler : MASM 32-bit (ml.exe) + Irvine32
 Platform  : Windows, Visual Studio, Debug, x86
-Team      : ARIBA ALI (CSEC231102089), EMAN FATIMA (CEC231102007)
+Team      :  EMAN FATIMA (CEC231102007)
 
 STEP-BY-STEP RESULTS (actual runs)
 ----------------------------------
