@@ -3,7 +3,6 @@
 ## Semester Project – Topic 6
 
 ### Team
-- 
 - **Eman Fatima** — CEC231102007
 
 ## Project Overview
