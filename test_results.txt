@@ -1,0 +1,43 @@
+TOPIC 6: BUFFER OVERFLOW DETECTION & PREVENTION - TEST RESULTS
+==============================================================
+Assembler : MASM 32-bit (ml.exe) + Irvine32
+Platform  : Windows, Visual Studio, Debug, x86
+Team      : ARIBA ALI (CSEC231102089), EMAN FATIMA (CEC231102007)
+
+STEP-BY-STEP RESULTS (actual runs)
+----------------------------------
+Step 0  Toolchain check      : "Hello, Topic 6!" printed, exit code 0
+Step 1  Simulated memory     : 64 bytes, all 00, 4 lines of 16 bytes
+Step 2  Frame layout         : stored canary 7B6E5F1F, return address 00401000
+Step 3  Validation           : Hello accepted; empty -> code 1; tab -> code 2;
+                               100 chars -> code 3 (after JA->JAE fix)
+Step 4  Protected copy       : Hello copied 5; 16 x A copied 16;
+                               28-byte malicious copied 16, 12 dropped
+Step 5  Unsafe demo          : canary 42424242, RA 43434343, mask 00000003
+Step 6  CALL/RET             : ESP before CALL 0093FCA4, inside callee 0093FC9C,
+                               after RET 0093FCA4. Test 1 match, Test 2 alert.
+Step 7  Alert log            : 4 events, 3 alerts (preset run)
+Step 8  Interactive menu     : custom test 5 (protected) blocked;
+                               custom test 6 (unsafe, 98 chars) copied 56,
+                               canary and RA changed. Log 7 events, 5 alerts.
+Step 9  Automated suite      : Passed 7 / 7, Failed 0
+
+AUTOMATED TEST SUITE (Step 9)
+-----------------------------
+No  Name                              Expected                    Result
+1   Normal input (protected)          copied 5, mask 00000000     PASS
+2   Empty input                       validation code 1           PASS
+3   Tab character                     validation code 2           PASS
+4   Boundary, 16 bytes (protected)    copied 16, mask 00000000    PASS
+5   Malicious, 28 bytes (protected)   copied 16, mask 00000000    PASS
+6   Malicious, 28 bytes (unsafe)      copied 28, mask 00000003    PASS
+7   Too long, 100 characters          validation code 3           PASS
+
+SUMMARY: Passed 7 / 7, Failed 0
+
+NOTES
+-----
+- Screenshots are in the screenshots folder, named by step.
+- Stack addresses (ESP, buffer address) change on every run; only the differences matter.
+- Mask bits: bit0 = canary corrupted (1), bit1 = return address changed (2).
+- Simulation: the frame is a 56-byte array, not the real CPU stack.

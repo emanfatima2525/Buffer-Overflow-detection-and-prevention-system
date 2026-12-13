@@ -1,0 +1,21 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+ipch/
+*.VC.db
+
+# Build output
+Debug/
+Release/
+x64/
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.lastbuildstate
+
+# OS
+Thumbs.db
+Desktop.ini
