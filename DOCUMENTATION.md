@@ -39,10 +39,11 @@ The supplied test record reports **7 passed and 0 failed** automated tests, cove
 The `screenshots/` folder contains the supplied step-by-step screenshots from the project runs.
 
 ## 8. Team
-- Ariba Ali — CSEC231102089
+
 - Eman Fatima — CEC231102007
 
 ## 9. Student Signature
-**Ariba Ali**
+**EMAN FATIMA
+
 
 Typed signature for the GitHub project record.
